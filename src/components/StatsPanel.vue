@@ -23,6 +23,15 @@ const songRequests = ref(loadSongSuggestions());
 
 const summary = computed(() => aggregatePlayEvents(playedLog.value));
 
+/** Reads an optional chart colour from the active theme (CSS custom property), falling back to the default. */
+function themeColor(name: string, fallback: string): string {
+  if (typeof document === "undefined") {
+    return fallback;
+  }
+  const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return value || fallback;
+}
+
 function closePanel(): void {
   emit("close");
 }
@@ -90,7 +99,7 @@ function createTopSongsChart(): void {
         label: "Plays",
         data,
         borderRadius: 8,
-        backgroundColor: "rgba(14, 106, 90, 0.78)"
+        backgroundColor: themeColor("--chart-1", "rgba(14, 106, 90, 0.78)")
       }]
     },
     options: {
@@ -128,8 +137,8 @@ function createHourlyChart(): void {
       datasets: [{
         label: "Aktivität",
         data,
-        borderColor: "rgba(245, 173, 0, 1)",
-        backgroundColor: "rgba(245, 173, 0, 0.2)",
+        borderColor: themeColor("--chart-line", "rgba(245, 173, 0, 1)"),
+        backgroundColor: themeColor("--chart-line-fill", "rgba(245, 173, 0, 0.2)"),
         tension: 0.3,
         fill: true,
         pointRadius: 2
@@ -171,7 +180,7 @@ function createCompletionChart(): void {
         label: "Anzahl",
         data,
         borderRadius: 8,
-        backgroundColor: "rgba(14, 106, 90, 0.68)"
+        backgroundColor: themeColor("--chart-2", "rgba(14, 106, 90, 0.68)")
       }]
     },
     options: {
@@ -209,10 +218,10 @@ function createPlayTimeChart(): void {
       datasets: [{
         data,
         backgroundColor: [
-          "rgba(14, 106, 90, 0.85)",
-          "rgba(245, 173, 0, 0.85)",
-          "rgba(97, 119, 112, 0.85)",
-          "rgba(27, 38, 36, 0.75)"
+          themeColor("--chart-1", "rgba(14, 106, 90, 0.85)"),
+          themeColor("--chart-3", "rgba(245, 173, 0, 0.85)"),
+          themeColor("--chart-4", "rgba(97, 119, 112, 0.85)"),
+          themeColor("--chart-5", "rgba(27, 38, 36, 0.75)")
         ]
       }]
     },
